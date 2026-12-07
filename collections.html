@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique Collections | Blossom Collections - Thuraiyur</title>
+  <meta name="description" content="Browse authentic Indian women's fashion, nightwear, designer blouses, and organic essentials at Blossom Collections boutique in Thuraiyur, Tamil Nadu.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/collections.css">
+</head>
+<body>
+
+  <!-- 1. ANNOUNCEMENT BAR -->
+  <aside class="announcement-bar" aria-label="Announcement">
+    <div class="container announcement-inner">
+      <span>✨ <strong>Blossom Collections, Thuraiyur</strong> — Festive Arrivals, Handcrafted Blouse Stitching &amp; Pure Cotton Nightwear</span>
+      <a href="tailoring.html" class="announcement-link">Book Stitching &rarr;</a>
+    </div>
+  </aside>
+
+  <!-- 2. SITE HEADER & NAVIGATION -->
+  <header class="site-header" role="banner">
+    <!-- Main Header Bar -->
+    <div class="header-main-bar">
+      <div class="container header-inner">
+        <!-- Mobile Menu Toggle Button -->
+        <button type="button" class="mobile-menu-btn" aria-label="Open Navigation Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="index.html" class="brand-logo" aria-label="Blossom Collections Home">
+          <div class="brand-symbol">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.5C13.2 5.5 15.5 7 18.5 7C17.5 10 18.8 12.3 21.2 13.3C18.2 14.8 17.2 17.8 17.8 20.8C14.8 19.8 12.5 21.2 12 22.5C11.5 21.2 9.2 19.8 6.2 20.8C6.8 17.8 5.8 14.8 2.8 13.3C5.2 12.3 6.5 10 5.5 7C8.5 7 10.8 5.5 12 2.5Z"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Blossom Collections</span>
+            <span class="brand-tagline">Every Woman Deserves to Blossom</span>
+            <span class="brand-location-tag">Thuraiyur, Tamil Nadu</span>
+          </div>
+        </a>
+
+        <!-- Desktop Header Search Bar -->
+        <div class="header-search-wrap">
+          <form class="header-search-form" action="collections.html" method="GET" role="search">
+            <svg class="header-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" name="search" class="header-search-input" placeholder="Search nighties, chudi, blouses..." autocomplete="off">
+            <button type="submit" class="header-search-btn" aria-label="Search">Search</button>
+          </form>
+        </div>
+
+        <!-- Header Action Controls -->
+        <div class="header-actions">
+          <!-- Mobile Search Trigger -->
+          <button type="button" class="action-btn mobile-search-btn" data-action="open-search" title="Search Collections" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <!-- Account Concierge Trigger -->
+          <button type="button" class="action-btn" data-action="open-account" title="Boutique Concierge" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+
+          <!-- Wishlist Trigger -->
+          <button type="button" class="action-btn" data-action="open-wishlist" title="My Wishlist" aria-label="Wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span class="action-btn-badge" data-badge="wishlist" style="display: none;">0</span>
+          </button>
+
+          <!-- Shopping Bag Trigger -->
+          <button type="button" class="action-btn" data-action="open-cart" title="Shopping Bag" aria-label="Shopping Bag">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="action-btn-badge" data-badge="cart" style="display: none;">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Horizontal Navigation Bar -->
+    <nav class="desktop-nav-bar" aria-label="Main Navigation">
+      <div class="container">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          
+          <li class="has-dropdown">
+            <a href="collections.html" class="nav-link active">
+              All Categories
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: 4px;">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+            <ul class="nav-dropdown-menu">
+              <li><a href="collections.html?cat=nightwear" class="dropdown-cat-item">Nightwear Collection</a></li>
+              <li><a href="collections.html?cat=womens-fashion" class="dropdown-cat-item">Women's Fashion</a></li>
+              <li><a href="collections.html?cat=tailoring-designer-blouses" class="dropdown-cat-item">Designer Blouses &amp; Tailoring</a></li>
+              <li><a href="collections.html?cat=other-collections" class="dropdown-cat-item">Other Lifestyle Collections</a></li>
+            </ul>
+          </li>
+
+          <li><a href="collections.html?cat=nightwear" class="nav-link">Nightwear</a></li>
+          <li><a href="collections.html?cat=womens-fashion" class="nav-link">Women's Fashion</a></li>
+          <li><a href="collections.html?cat=tailoring-designer-blouses" class="nav-link">Designer Blouses</a></li>
+          <li><a href="collections.html?cat=other-collections" class="nav-link">Other Collections</a></li>
+          <li><a href="tailoring.html" class="nav-link">Tailoring</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu Overlay -->
+  <div class="mobile-drawer-overlay">
+    <div class="mobile-drawer">
+      <div class="drawer-header">
+        <div class="brand-logo">
+          <div class="brand-symbol" style="width:36px; height:36px;">🌸</div>
+          <div class="brand-text">
+            <span class="brand-name" style="font-size:1.2rem;">Blossom Collections</span>
+            <span class="brand-tagline">Thuraiyur, TN</span>
+          </div>
+        </div>
+        <button type="button" class="drawer-close-btn" aria-label="Close Navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-content">
+        <ul class="drawer-nav-list">
+          <li><a href="index.html" class="drawer-nav-link">Home</a></li>
+          <li><a href="collections.html" class="drawer-nav-link active">All Collections</a></li>
+          <li><a href="collections.html?cat=nightwear" class="drawer-nav-link">Nightwear Collection</a></li>
+          <li><a href="collections.html?cat=womens-fashion" class="drawer-nav-link">Women's Fashion</a></li>
+          <li><a href="collections.html?cat=tailoring-designer-blouses" class="drawer-nav-link">Designer Blouses</a></li>
+          <li><a href="tailoring.html" class="drawer-nav-link special">Tailoring &amp; Aari Work Services</a></li>
+          <li><a href="collections.html?cat=other-collections" class="drawer-nav-link">Organic &amp; Lifestyle Products</a></li>
+          <li><a href="contact.html" class="drawer-nav-link">Boutique Location &amp; Contact</a></li>
+          <li><a href="admin.html" class="drawer-nav-link">Owner Product Management</a></li>
+        </ul>
+
+        <div class="drawer-contact-card">
+          <div class="drawer-contact-title">Visit Our Boutique</div>
+          <p style="color: var(--color-muted); font-size: 0.8rem; margin-bottom: 8px;">
+            Near Old Bus Stand, Bazaar Street, Thuraiyur, Tamil Nadu 621010
+          </p>
+          <p style="color: var(--color-maroon); font-weight: 600; font-size: 0.85rem; margin-bottom: 12px;">
+            📞 <span data-config="phone">+91 97894 86324</span>
+          </p>
+          <a href="https://wa.me/919789486324" target="_blank" class="btn btn-whatsapp btn-sm" style="width: 100%;">
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" style="padding-bottom: 70px;">
+    
+    <!-- BREADCRUMB NAVIGATION -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list" id="categoryBreadcrumbs">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-sep">&gt;</li>
+        <li class="breadcrumb-item active" id="breadcrumbActiveItem">All Collections</li>
+      </ol>
+    </nav>
+
+    <!-- DYNAMIC CATEGORY BANNER -->
+    <div class="category-banner" id="categoryBanner">
+      <img src="images/chudi/chudi_banner.png" alt="Category Banner" class="category-banner-bg" id="categoryBannerBg">
+      <div class="category-banner-content">
+        <span class="category-banner-tag" id="categoryBannerTag">Boutique Collection</span>
+        <h1 class="category-banner-title" id="categoryBannerTitle">All Collections</h1>
+        <p class="category-banner-desc" id="categoryBannerDesc">
+          Explore handcrafted pure cotton nightwear, elegant chudi materials, custom Aari work blouses, and natural lifestyle essentials in Thuraiyur.
+        </p>
+      </div>
+    </div>
+
+    <!-- SUBCATEGORY PILL NAVIGATION BAR -->
+    <div class="subcategory-nav-wrap">
+      <div class="subcategory-bar" id="categorySubcatBar">
+        <!-- Rendered dynamically by js/collections.js -->
+      </div>
+    </div>
+
+    <!-- CATALOG MAIN 2-COLUMN LAYOUT (Sidebar + Products) -->
+    <div class="catalog-main-layout">
+      
+      <!-- FILTER SIDEBAR (Desktop & Shared Filter Data) -->
+      <aside class="filter-sidebar" id="filterSidebar">
+        <div class="filter-sidebar-header">
+          <span class="filter-sidebar-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            Filter Styles
+          </span>
+          <button type="button" class="btn-clear-filters" id="btnClearFilters">Reset All</button>
+        </div>
+
+        <!-- Main Category Filter -->
+        <div class="filter-group">
+          <div class="filter-group-title">Main Category</div>
+          <ul class="filter-option-list" id="sidebarCategoryList">
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarCat" value="all" checked>
+                <span>All Collections</span>
+                <span class="facet-count-tag" id="catCount-all">38</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarCat" value="nightwear">
+                <span>Nightwear Collection</span>
+                <span class="facet-count-tag" id="catCount-nightwear">14</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarCat" value="womens-fashion">
+                <span>Women's Fashion</span>
+                <span class="facet-count-tag" id="catCount-womens-fashion">7</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarCat" value="tailoring-designer-blouses">
+                <span>Designer Blouses &amp; Stitching</span>
+                <span class="facet-count-tag" id="catCount-tailoring-designer-blouses">12</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarCat" value="other-collections">
+                <span>Other Collections</span>
+                <span class="facet-count-tag" id="catCount-other-collections">5</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Subcategories Filter (Contextual) -->
+        <div class="filter-group" id="sidebarSubcatGroup" style="display: none;">
+          <div class="filter-group-title" id="sidebarSubcatTitle">Subcategories</div>
+          <ul class="filter-option-list" id="sidebarSubcatList">
+            <!-- Injected dynamically by js/collections.js -->
+          </ul>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="filter-group">
+          <div class="filter-group-title">Price Range</div>
+          <ul class="filter-option-list" id="sidebarPriceList">
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarPrice" value="all" checked>
+                <span>All Prices</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarPrice" value="under-500">
+                <span>Under ₹500</span>
+                <span class="facet-count-tag" id="priceCount-under-500"></span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarPrice" value="500-1000">
+                <span>₹500 – ₹1,000</span>
+                <span class="facet-count-tag" id="priceCount-500-1000"></span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarPrice" value="1000-2000">
+                <span>₹1,000 – ₹2,000</span>
+                <span class="facet-count-tag" id="priceCount-1000-2000"></span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarPrice" value="above-2000">
+                <span>Above ₹2,000</span>
+                <span class="facet-count-tag" id="priceCount-above-2000"></span>
+              </label>
+            </li>
+          </ul>
+          
+          <!-- Custom Min/Max Price Inputs -->
+          <div class="price-custom-range">
+            <input type="number" id="minPriceInput" class="price-range-input" placeholder="Min ₹" min="0">
+            <span style="font-size: 0.8rem; color: var(--color-muted);">–</span>
+            <input type="number" id="maxPriceInput" class="price-range-input" placeholder="Max ₹" min="0">
+            <button type="button" class="btn-apply-price-range" id="btnApplyCustomPrice">Go</button>
+          </div>
+        </div>
+
+        <!-- Stock Availability Filter -->
+        <div class="filter-group">
+          <div class="filter-group-title">Availability</div>
+          <ul class="filter-option-list">
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarAvailability" value="all" checked>
+                <span>All Items</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarAvailability" value="in-stock">
+                <span>In-Stock / Ready to Ship</span>
+                <span class="facet-count-tag" id="availCount-in-stock">38</span>
+              </label>
+            </li>
+            <li>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="sidebarAvailability" value="custom-tailoring">
+                <span>Custom Stitching &amp; Pre-Order</span>
+                <span class="facet-count-tag" id="availCount-custom">12</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contextual Sizes Filter (Only displayed when actual sizes exist) -->
+        <div class="filter-group" id="sidebarSizeFilterGroup">
+          <div class="filter-group-title">Sizes</div>
+          <div class="filter-chip-group" id="sidebarSizeChipsContainer">
+            <!-- Injected dynamically by js/collections.js -->
+          </div>
+        </div>
+
+        <!-- Contextual Colours Filter (Only displayed when actual colors exist) -->
+        <div class="filter-group" id="sidebarColorFilterGroup">
+          <div class="filter-group-title">Colours</div>
+          <div class="filter-color-grid" id="sidebarColorSwatchesContainer">
+            <!-- Injected dynamically by js/collections.js -->
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- PRODUCT LISTING AREA -->
+      <section class="catalog-content-area">
+        
+        <!-- Toolbar: Search + Count + Sort -->
+        <div class="catalog-toolbar">
+          <div class="search-input-group">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="catalogSearchInput" class="search-field" placeholder="Search by name, fabric, colors or code..." autocomplete="off">
+            <button type="button" class="search-clear-btn" id="catalogSearchClear" aria-label="Clear search" style="display: none;">✕</button>
+            
+            <!-- Autocomplete suggestions dropdown -->
+            <div class="search-autocomplete-dropdown" id="catalogSearchDropdown" role="listbox"></div>
+          </div>
+
+          <div class="toolbar-controls">
+            <button type="button" class="btn-mobile-filter" id="btnMobileFilterToggle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+              Filters <span class="action-btn-badge" id="mobileFilterBadge" style="display: none; position: static; margin-left: 4px;">0</span>
+            </button>
+
+            <span class="product-count-badge" id="catalogProductsCount">
+              Showing <strong>0</strong> designs
+            </span>
+
+            <div class="sort-select-wrap">
+              <label for="catalogSortSelect" class="sort-label">Sort:</label>
+              <select id="catalogSortSelect" class="sort-select">
+                <option value="featured">Featured Picks</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="newest">New Arrivals First</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVE FILTER CHIPS ROW -->
+        <div class="active-filters-bar" id="activeFilterChipsBar" style="display: none;">
+          <span class="active-filters-label">Active Filters:</span>
+          <div id="activeChipsList" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;"></div>
+          <button type="button" class="btn-clear-all-chips" id="btnClearAllChips">Clear All</button>
+        </div>
+
+        <!-- DYNAMIC PRODUCT GRID -->
+        <div class="product-grid" id="catalogProductsGrid">
+          <!-- Populated by js/collections.js -->
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- MOBILE FILTER SLIDE-IN DRAWER & BACKDROP (Phase 2) -->
+  <div class="mobile-filter-backdrop" id="mobileFilterBackdrop"></div>
+  <div class="mobile-filter-drawer" id="mobileFilterDrawer" role="dialog" aria-modal="true" aria-label="Filter Products">
+    <div class="drawer-filter-header">
+      <div class="drawer-filter-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        Filter Boutique Styles
+      </div>
+      <button type="button" class="drawer-filter-close-btn" id="btnMobileDrawerClose" aria-label="Close filters">✕</button>
+    </div>
+    
+    <div class="drawer-filter-body" id="mobileDrawerFilterContent">
+      <!-- Cloned filter groups dynamically attached by js/collections.js -->
+    </div>
+
+    <div class="drawer-filter-footer">
+      <button type="button" class="btn-drawer-reset" id="btnDrawerResetFilters">Reset All</button>
+      <button type="button" class="btn-drawer-apply" id="btnDrawerApplyFilters">Apply Filters</button>
+    </div>
+  </div>
+
+  <!-- 8. PROFESSIONAL BOUTIQUE FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col brand-col">
+        <a href="index.html" class="brand-logo" style="margin-bottom: 12px;">
+          <span class="logo-floral-icon">🌸</span>
+          <span class="logo-name" style="color: var(--color-white);">Blossom Collections</span>
+        </a>
+        <p class="footer-tagline">Every Woman Deserves to Blossom.</p>
+        <p class="footer-desc">Premium boutique specializing in authentic cotton nightwear, designer chudi materials, customized Aari work blouses, and expert tailoring in Thuraiyur.</p>
+        <div class="footer-social-links">
+          <a href="https://wa.me/919789486324" target="_blank" class="social-icon-btn" aria-label="WhatsApp" data-config="whatsapp">WA</a>
+          <a href="#" target="_blank" class="social-icon-btn" aria-label="Instagram" data-config="instagram">IG</a>
+          <a href="#" target="_blank" class="social-icon-btn" aria-label="Google Maps" data-config="maps-link">GM</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Shop Collections</h4>
+        <ul class="footer-menu">
+          <li><a href="collections.html?cat=nightwear">Nightwear Collection</a></li>
+          <li><a href="collections.html?cat=womens-fashion">Women's Fashion & Chudi</a></li>
+          <li><a href="collections.html?cat=tailoring-designer-blouses">Designer Blouses</a></li>
+          <li><a href="collections.html?cat=other-collections">Organic & Napkins</a></li>
+          <li><a href="collections.html">Browse All Items</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Boutique Services</h4>
+        <ul class="footer-menu">
+          <li><a href="tailoring.html">Custom Blouse Stitching</a></li>
+          <li><a href="tailoring.html">Chudi & Kurti Stitching</a></li>
+          <li><a href="tailoring.html">Bridal Aari Work Design</a></li>
+          <li><a href="tailoring.html">Embroidery & Pattern Blouses</a></li>
+          <li><a href="contact.html">Measurement & Consultation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Boutique Store</h4>
+        <div class="footer-contact-item">
+          <strong>Location:</strong>
+          <span data-config="address">Thuraiyur, Trichy District, Tamil Nadu</span>
+        </div>
+        <div class="footer-contact-item">
+          <strong>WhatsApp Orders:</strong>
+          <span data-config="phone">+91 97894 86324</span>
+        </div>
+        <div class="footer-contact-item">
+          <strong>Store Timings:</strong>
+          <span data-config="timings">Mon – Sun: 9:30 AM – 9:30 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p class="copyright">© 2026 Blossom Collections. All Rights Reserved. Crafted with care in Thuraiyur.</p>
+        <div class="footer-security-notes">
+          <span>100% Genuine Shop Photographs</span>
+          <span class="sep">•</span>
+          <span>Direct WhatsApp Ordering</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/919789486324" class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat with Blossom Collections on WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.301-.15-1.78-.877-2.056-.977-.275-.1-.476-.15-.676.15-.2.301-.776.977-.951 1.177-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.895-.798-1.5-1.784-1.676-2.085-.175-.301-.019-.464.132-.614.135-.135.301-.351.451-.527.151-.175.201-.301.301-.502.1-.2.05-.376-.025-.526-.075-.15-.676-1.63-.927-2.232-.244-.587-.492-.507-.676-.516l-.577-.01c-.2 0-.526.075-.802.376-.276.301-1.053 1.029-1.053 2.509s1.078 2.91 1.229 3.111c.15.201 2.122 3.24 5.141 4.544.718.31 1.279.495 1.716.634.721.23 1.378.197 1.897.12.578-.087 1.78-.727 2.031-1.43.251-.702.251-1.304.175-1.43-.075-.125-.276-.201-.577-.351z"/>
+      <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.08L2 22l5.06-1.33C8.5 21.53 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.2c-1.61 0-3.11-.45-4.4-1.22l-.32-.19-3.26.86.87-3.18-.21-.33C3.86 14.86 3.4 13.48 3.4 12c0-4.74 3.86-8.6 8.6-8.6s8.6 3.86 8.6 8.6-3.86 8.6-8.6 8.6z"/>
+    </svg>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/collections.js"></script>
+</body>
+</html>

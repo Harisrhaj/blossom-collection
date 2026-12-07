@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Product Management | Blossom Collections</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23713B43'><path d='M12 2C13.5 5 16 6.5 19 6.5C18 9.5 19.5 12 22 13C19 14.5 18 17.5 18.5 20.5C15.5 19.5 13 21 12 23C11 21 8.5 19.5 5.5 20.5C6 17.5 5 14.5 2 13C4.5 12 6 9.5 5 6.5C8 6.5 10.5 5 12 2Z'/></svg>">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body style="background-color: #F8F5F2; padding-bottom: 40px;">
+
+  <!-- Admin Top Bar -->
+  <header class="admin-header-bar">
+    <div class="container admin-header-flex">
+      <div class="admin-brand-tag">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-symbol" style="width:36px; height:36px;">🌸</div>
+          <div class="brand-text">
+            <span class="brand-name" style="font-size: 1.25rem;">Blossom Collections</span>
+            <span class="brand-tagline">Shop Owner Portal • Thuraiyur</span>
+          </div>
+        </a>
+        <span class="admin-pill-badge">Boutique Active</span>
+      </div>
+
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <a href="index.html" class="btn btn-secondary btn-sm" target="_blank">
+          View Storefront &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 24px;">
+
+    <!-- Backend Architecture Notice & Transparency Banner -->
+    <section class="architecture-notice-box" role="region" aria-label="System Architecture Notice">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <div class="architecture-notice-content">
+        <h4>Architecture &amp; Data Persistence Architecture</h4>
+        <p>
+          <strong>Current Persistence:</strong> LocalStorage Repository active. Changes you make below (adding products, uploading photos, editing prices, stock availability) save immediately in your browser and instantly update on your website pages for local demonstration.
+        </p>
+        <p style="margin-bottom: 12px;">
+          <strong>Production Multi-Device Cloud Sync:</strong> In browser-only mode, data is stored per-device. For customer devices across WhatsApp and Instagram to see updates in real time, connect a REST backend server. The data repository (<code>js/store.js</code>) is designed with decoupled endpoints: <code>GET /api/products</code>, <code>POST /api/products</code>, <code>PUT /api/products/:id</code>, and <code>DELETE /api/products/:id</code>. You can export your full catalog as JSON at any time.
+        </p>
+        <div class="architecture-badge-row">
+          <span class="arch-chip">Repository Pattern: Decoupled</span>
+          <span class="arch-chip">Storage: LocalStorage + Seed Fallback</span>
+          <span class="arch-chip">Photo Uploads: Base64 / CDN Ready</span>
+          <span class="arch-chip">Backend Target: Node.js / Python / Supabase</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Statistics Grid -->
+    <div class="admin-stats-grid">
+      <div class="admin-stat-card">
+        <div class="stat-icon-wrap">📦</div>
+        <div class="stat-info">
+          <div class="stat-val" id="statTotalProducts">18</div>
+          <div class="stat-lbl">Total Products</div>
+        </div>
+      </div>
+
+      <div class="admin-stat-card">
+        <div class="stat-icon-wrap">✅</div>
+        <div class="stat-info">
+          <div class="stat-val" id="statAvailableProducts">18</div>
+          <div class="stat-lbl">Available In-Stock</div>
+        </div>
+      </div>
+
+      <div class="admin-stat-card">
+        <div class="stat-icon-wrap">🏷️</div>
+        <div class="stat-info">
+          <div class="stat-val" id="statCategoriesCount">3 Main / 12 Sub</div>
+          <div class="stat-lbl">Active Categories</div>
+        </div>
+      </div>
+
+      <div class="admin-stat-card">
+        <div class="stat-icon-wrap">🌙</div>
+        <div class="stat-info">
+          <div class="stat-val" id="statNightwearCount">6</div>
+          <div class="stat-lbl">Nightwear Styles</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Management Action Bar -->
+    <div class="admin-action-bar">
+      <div class="admin-search-wrap">
+        <input type="text" id="adminTableSearch" class="form-input" placeholder="Search by name, code or category..." style="padding: 9px 14px; font-size: 0.85rem;">
+      </div>
+
+      <div class="admin-btn-group">
+        <button class="btn btn-primary btn-sm" onclick="openAddProductModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add New Product
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="exportCatalog()" title="Save backup JSON file">
+          Export JSON
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="importCatalogPrompt()" title="Import JSON catalog file">
+          Import JSON
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="resetCatalogPrompt()" title="Restore initial boutique items">
+          Reset Defaults
+        </button>
+      </div>
+    </div>
+
+    <!-- Products Data Table -->
+    <div class="admin-table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Product Name &amp; Code</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Fabric</th>
+            <th>Sizes &amp; Colours</th>
+            <th>Stock Status</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminProductsTableBody">
+          <!-- Populated by js/admin.js -->
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- ==================== ADD / EDIT PRODUCT MODAL ==================== -->
+  <div id="adminProductModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 680px; padding: 28px;">
+      <button id="closeAdminModalBtn" class="modal-close-btn" aria-label="Close form">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <h3 id="adminModalTitle" style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--color-maroon); margin-bottom: 20px;">
+        Add New Boutique Product
+      </h3>
+
+      <form id="adminProductForm">
+        <div class="form-group">
+          <label class="form-label" for="prodName">Product Name <span class="req">*</span></label>
+          <input type="text" id="prodName" class="form-input" placeholder="e.g. Pure Cotton Ajrakh Print Regular Nighty" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label" for="prodCategory">Main Category <span class="req">*</span></label>
+            <select id="prodCategory" class="form-select" required>
+              <option value="nightwear">Nightwear</option>
+              <option value="womens-fashion">Women's Fashion</option>
+              <option value="tailoring-designer-blouses">Designer Blouses &amp; Tailoring</option>
+              <option value="other-collections">Other Collections</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodSubCategory">Subcategory</label>
+            <select id="prodSubCategory" class="form-select">
+              <option value="">Select Subcategory</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label" for="prodPrice">Price (₹) <span class="req">*</span></label>
+            <input type="number" id="prodPrice" class="form-input" placeholder="499" min="0" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodOriginalPrice">Original Strikethrough Price (₹)</label>
+            <input type="number" id="prodOriginalPrice" class="form-input" placeholder="650 (Optional for discount)" min="0">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label" for="prodFabric">Fabric / Material</label>
+            <input type="text" id="prodFabric" class="form-input" placeholder="e.g. 100% Breathable Pure Cotton">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodBadge">Promotional Badge</label>
+            <select id="prodBadge" class="form-select">
+              <option value="">None</option>
+              <option value="Bestseller">Bestseller</option>
+              <option value="Trending">Trending</option>
+              <option value="Festive Collection">Festive Collection</option>
+              <option value="Wedding Edit">Wedding Edit</option>
+              <option value="Handcrafted">Handcrafted</option>
+              <option value="Chemical-Free">Chemical-Free</option>
+              <option value="New">New</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label" for="prodColors">Available Colours (comma separated) <span class="req">*</span></label>
+            <input type="text" id="prodColors" class="form-input" placeholder="e.g. Maroon Red, Indigo Blue, Forest Green" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodSizes">Available Sizes (comma separated) <span class="req">*</span></label>
+            <input type="text" id="prodSizes" class="form-input" placeholder="e.g. L, XL, XXL or Free Size" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prodDesc">Product Description</label>
+          <textarea id="prodDesc" class="form-textarea" placeholder="Detailed fabric specifications, tailoring features, feeding zippers, wash care..."></textarea>
+        </div>
+
+        <!-- Photograph Upload / URL Section -->
+        <div style="background: var(--color-cream); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); margin-bottom: 20px;">
+          <label class="form-label">Product Photograph</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <span style="font-size: 0.78rem; font-weight: 500; display: block; margin-bottom: 4px;">Upload from Computer / Phone:</span>
+              <input type="file" id="prodPhotoFile" accept="image/*" class="form-input" style="padding: 6px; font-size: 0.8rem; background: #fff;">
+            </div>
+            <div>
+              <span style="font-size: 0.78rem; font-weight: 500; display: block; margin-bottom: 4px;">Or paste Image URL:</span>
+              <input type="url" id="prodImageUrl" class="form-input" placeholder="https://example.com/photo.jpg" style="background: #fff;">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; align-items: center;">
+            <div style="width: 80px; height: 100px; border-radius: 4px; overflow: hidden; border: 1px solid var(--color-border); background: #fff; flex-shrink: 0;">
+              <img id="previewImg" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=200&q=80" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <span style="font-size: 0.78rem; color: var(--color-muted);">
+              Preview of photo that will show on customer catalog &amp; WhatsApp enquiry cards.
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+          <input type="checkbox" id="prodAvailable" checked style="width: 18px; height: 18px;">
+          <label for="prodAvailable" style="font-size: 0.88rem; font-weight: 500; cursor: pointer;">
+            Product is currently Available in Boutique (In Stock)
+          </label>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button type="button" id="cancelAdminModalBtn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
